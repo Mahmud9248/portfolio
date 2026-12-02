@@ -1103,7 +1103,8 @@ for(var i=0;i<84;i++)h+='<text x="9" y="'+(i*1.6)+'">'+L[i%L.length]+'  '+L[(i*7
 
   /* ---- contact + footer ---- */
   gsap.fromTo('.contact h2', { scale: .8, opacity: .15 }, { scale: 1, opacity: 1, transformOrigin: 'left bottom', ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top 95%', end: 'top 35%', scrub: true } });
-  gsap.fromTo('.giant .gl', { yPercent: 115 }, { yPercent: 0, stagger: .04, ease: 'none', scrollTrigger: { trigger: 'footer', start: 'top 100%', end: 'bottom bottom', scrub: true } });
+  // plays through once the footer shows (scrubbing left letters frozen half-risen when you stopped short of the bottom)
+  gsap.fromTo('.giant .gl', { yPercent: 115 }, { yPercent: 0, stagger: .05, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: 'footer', start: 'top 92%', toggleActions: 'play none none reverse' } });
 
   /* ---- magnetic buttons ---- */
   document.querySelectorAll('.btn,.svc .arr').forEach(function (b) {
