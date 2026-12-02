@@ -251,7 +251,7 @@ h2 span{color:var(--dim)}
 
 /* ================= devices: front-facing, screens match screenshot ratios exactly ================= */
 .devices{height:300vh;position:relative}
-.dev-stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:.75fr 1.5fr;align-items:center;gap:48px}
+.dev-stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.5fr);align-items:center;gap:48px}
 .dev-copy h2{max-width:11ch}
 .dev-copy .dname{margin-top:34px;font:600 30px var(--disp);letter-spacing:-.02em;min-height:1.2em}
 .dev-copy .dsub{color:var(--t2);margin-top:8px;min-height:3.2em;max-width:34ch}
@@ -1056,12 +1056,13 @@ for(var i=0;i<84;i++)h+='<text x="9" y="'+(i*1.6)+'">'+L[i%L.length]+'  '+L[(i*7
   var glyphs = '!<>-_\\/[]{}=+*^?#01ABCDEFKX';
   function scramble(el) {
     if (el._scr) return; el._scr = true;
+    var box = el.getBoundingClientRect(); el.style.width = box.width + 'px'; el.style.height = box.height + 'px'; el.style.overflow = 'visible';
     var nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); while (w.nextNode()) nodes.push(w.currentNode);
     nodes.forEach(function (n) { if (!n.orig) n.orig = n.nodeValue; });
     var p = { v: 0 }; gsap.to(p, { v: 1, duration: 1.1, ease: 'power2.out', onUpdate: function () {
       nodes.forEach(function (n) { var o = n.orig, k = Math.floor(o.length * p.v), s = o.slice(0, k);
         for (var i = k; i < o.length; i++) s += o[i] === ' ' ? ' ' : glyphs[(Math.random() * glyphs.length) | 0]; n.nodeValue = s; }); },
-      onComplete: function () { nodes.forEach(function (n) { n.nodeValue = n.orig; }); el._scr = false; } });
+      onComplete: function () { nodes.forEach(function (n) { n.nodeValue = n.orig; }); el.style.width = el.style.height = el.style.overflow = ''; el._scr = false; } });
   }
   gsap.utils.toArray('.scr').forEach(function (h) {
     ScrollTrigger.create({ trigger: h, start: 'top 85%', onEnter: function () { scramble(h); }, onEnterBack: function () { scramble(h); } });
